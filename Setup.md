@@ -70,3 +70,31 @@ outputs = { nixpkgs, immurok-nix, ... }:
   }
   ```
 </details>
+
+---
+
+# Import locally
+## Download the file to your local nix configuration path.
+
+> [!NOTE]
+> This downloads the file to the path your already in, so either change the path to where its downloaded to or change to the directory to where you want to store the file.
+
+```nix
+wget -O immurok.nix "https://raw.githubusercontent.com/sebtech33/immurok-nix/refs/heads/main/modules/immurok.nix"
+```
+
+Now just import the file into you configuration and enable the service like this:
+```nix
+{
+  imports = [ ./immurok.nix ];
+
+  services.immurok = {
+    enable = true;
+  };
+}
+```
+
+---
+
+# Import inline in configuration.nix
+TODO
