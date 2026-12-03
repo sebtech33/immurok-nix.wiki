@@ -1,6 +1,8 @@
 # Setup
 
 ## Import via Flake (Recommended)
+
+### Imports
 First add immurok-nix to your flake.nix imports
 
 ```nix
@@ -22,6 +24,7 @@ immurok-nix.url = "github:sebtech33/immurok-nix";
 
 ---
 
+### Outputs
 Then add the immurok-nix module to the outputs
 
 ```nix
