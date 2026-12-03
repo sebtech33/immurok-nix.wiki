@@ -1,7 +1,71 @@
 # Setup
 
-## Initial setup
-Follow the [README.md](https://github.com/sebtech33/immurok-nix/blob/main/README.md) first to setup the flake or manually importing the module. After that look back here if you need more help.
+## Import via Flake (Recommended)
+First add immurok-nix to your flake.nix imports
 
-## Declarative setup
-The README.md also include all the options for setting it up by declaring options. Default is "sane" as that is the same as what immurok uses by default (meaning imk, immurok-cli and immurok application is installed). 
+```nix
+immurok-nix.url = "github:sebtech33/immurok-nix";
+```
+
+<details>
+  <summary>Example</summary>
+
+  ```nix
+  {
+    inputs = {
+      nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+      immurok.url = "github:sebtech33/immurok-nix";
+    };
+  }
+  ```
+</details>
+
+---
+
+Then add the immurok-nix module to the outputs
+
+```nix
+outputs = { nixpkgs, immurok-nix, ... }:
+```
+
+<details>
+  <summary>Example</summary>
+
+  ```nix
+  outputs = { nixpkgs, immurok-nix, ... }: {
+    nixosConfigurations.<your-hostname> = nixpkgs.lib.nixosSystem {
+      system = "x86_64-linux";
+      modules = [
+        immurok-nix.nixosModules.default
+        ./configuration.nix
+      ];
+    };
+  };
+  ```
+</details>
+
+---
+
+## Full example
+<details>
+  <summary>Click to show full example</summary>
+  
+  ```nix
+  {
+    inputs = {
+      nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+      immurok-nix.url = "github:sebtech33/immurok-nix";
+    };
+
+    outputs = { nixpkgs, immurok-nix, ... }: {
+      nixosConfigurations.<your-hostname> = nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        modules = [
+          immurok-nix.nixosModules.default
+          ./configuration.nix
+        ];
+      };
+    };
+  }
+  ```
+</details>
