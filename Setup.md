@@ -46,7 +46,7 @@ outputs = { nixpkgs, immurok-nix, ... }:
 
 ---
 
-## Full example
+### Full example
 <details>
   <summary>Click to show full example</summary>
   
